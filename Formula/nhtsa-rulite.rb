@@ -13,11 +13,14 @@ class NhtsaRulite < Formula
   sha256 "7e4473c8e6d00777be09973080412a79b456e338593471b4bd1ada2ee541c8e2"
   license "MIT"
 
+  # The published asset is a Linux x86_64 binary.
+  depends_on :linux
+
   def install
     bin.install "nhtsa-rulite-linux-x86_64" => "nhtsa-rulite"
   end
 
   test do
-    assert_match "nhtsa-rulite", shell_output("#{bin}/nhtsa-rulite --help", 2)
+    assert_match "usage: nhtsa-rulite", shell_output("#{bin}/nhtsa-rulite 2>&1", 2)
   end
 end
